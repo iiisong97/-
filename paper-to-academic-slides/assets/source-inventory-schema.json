@@ -1,0 +1,48 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SourceInventory",
+  "type": "object",
+  "required": ["case_id", "paper_source", "items"],
+  "properties": {
+    "case_id": { "type": "string" },
+    "paper_source": {
+      "type": "object",
+      "properties": {
+        "path": { "type": "string" },
+        "title": { "type": "string" },
+        "hash": { "type": "string" },
+        "num_pages": { "type": "integer" }
+      }
+    },
+    "figure_bboxes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "page": { "type": "integer" },
+          "bbox": { "type": "array", "items": { "type": "number" } },
+          "kind": { "type": "string" }
+        }
+      }
+    },
+    "bbox_engine": { "type": "string" },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "ref", "verbatim_anchor", "location", "is_data", "confidence"],
+        "properties": {
+          "kind": { "enum": ["figure", "table", "equation", "section", "data", "page"] },
+          "ref": { "type": "string" },
+          "verbatim_anchor": { "type": "string" },
+          "location": { "type": "string" },
+          "caption": { "type": "string" },
+          "is_data": { "type": "boolean" },
+          "confidence": { "enum": ["high", "medium", "low", "unknown"] },
+          "numbers_units": { "type": "array", "items": { "type": "string" } },
+          "method_names": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

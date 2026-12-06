@@ -1,0 +1,70 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Result",
+  "description": "Reference schema for /app/output/result.json. If the case's task.md or case.json defines an explicit output_contract, every one of those fields must also be copied verbatim into the top level; the fields below are always present.",
+  "type": "object",
+  "required": ["case_id", "status", "outputs", "sources", "uncertainty", "change_log"],
+  "properties": {
+    "case_id": { "type": "string" },
+    "task_id": { "type": "string" },
+    "status": { "enum": ["success", "partial", "failed"] },
+    "outputs": {
+      "type": "object",
+      "properties": {
+        "deck_pptx": { "type": "string" },
+        "deck_pdf": { "type": "string" },
+        "previews": { "type": "array", "items": { "type": "string" } },
+        "characterization": { "type": "string" },
+        "run_log": { "type": "string" },
+        "evidence_map": { "type": "string" },
+        "outline": { "type": "string" },
+        "source_inventory": { "type": "string" },
+        "verification_report": { "type": "string" }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "properties": {
+        "page_count": { "type": "integer" },
+        "slide_budget": { "type": "integer" },
+        "main_line": { "type": "string" }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": { "type": "string" },
+          "kind": { "type": "string" },
+          "role": { "type": "string" }
+        }
+      }
+    },
+    "uncertainty": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "item": { "type": "string" },
+          "reason": { "type": "string" },
+          "impact": { "type": "string" },
+          "resolution": { "type": "string" }
+        }
+      }
+    },
+    "change_log": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "time": { "type": "string" },
+          "action": { "type": "string" },
+          "reason": { "type": "string" },
+          "artifact": { "type": "string" }
+        }
+      }
+    },
+    "errors": { "type": "array", "items": { "type": "string" } }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PageOutline",
+  "type": "object",
+  "required": ["case_id", "pages"],
+  "properties": {
+    "case_id": { "type": "string" },
+    "task_id": { "type": "string" },
+    "paper_source": {
+      "type": "object",
+      "properties": {
+        "path": { "type": "string" },
+        "title": { "type": "string" },
+        "hash": { "type": "string" }
+      }
+    },
+    "template": {
+      "type": "object",
+      "properties": {
+        "path": { "type": "string" },
+        "name": { "type": "string" }
+      }
+    },
+    "audience": { "type": "string" },
+    "talk_time_minutes": { "type": "number" },
+    "slide_budget": { "type": "integer" },
+    "narrative": {
+      "type": "object",
+      "properties": {
+        "problem": { "type": "string" },
+        "approach": { "type": "string" },
+        "key_evidence": { "type": "array", "items": { "type": "string" } },
+        "results": { "type": "string" },
+        "conclusion": { "type": "string" },
+        "limitations": { "type": "array", "items": { "type": "string" } },
+        "contribution": { "type": "string" }
+      }
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["index", "role", "claim", "evidence"],
+        "properties": {
+          "index": { "type": "integer" },
+          "role": {
+            "enum": [
+              "title", "section", "context", "problem", "method",
+              "evidence", "result", "discussion", "limitation",
+              "conclusion", "references"
+            ]
+          },
+          "claim": { "type": "string" },
+          "bullets": { "type": "array", "items": { "type": "string" } },
+          "layout": { "type": "string" },
+          "evidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["kind", "ref", "verbatim_anchor", "location", "is_data", "confidence"],
+              "properties": {
+                "kind": { "enum": ["figure", "table", "equation", "section", "data", "page"] },
+                "ref": { "type": "string" },
+                "verbatim_anchor": { "type": "string" },
+                "location": { "type": "string" },
+                "is_data": { "type": "boolean" },
+                "confidence": { "enum": ["high", "medium", "low", "unknown"] },
+                "caption": { "type": "string" },
+                "figure_image": { "type": "string" }
+              }
+            }
+          },
+          "speaker_notes": {
+            "type": "object",
+            "properties": {
+              "transition": { "type": "string" },
+              "emphasis": { "type": "string" },
+              "q_and_a": { "type": "string" }
+            }
+          },
+          "text_budget_note": { "type": "string" }
+        }
+      }
+    },
+    "uncertainties": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "page_index": { "type": "integer" },
+          "item": { "type": "string" },
+          "reason": { "type": "string" },
+          "resolution": { "type": "string" }
+        }
+      }
+    }
+  }
+}

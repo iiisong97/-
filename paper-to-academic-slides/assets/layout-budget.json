@@ -1,0 +1,17 @@
+{
+  "$comment": "Default text budgets per layout/role. Values are conservative body character counts for a 16:9 deck at ~20-24pt body font. The template's own font sizes always win; these are fallbacks for the overflow check.",
+  "default": {
+    "title_chars": 110,
+    "body_chars": 600,
+    "bullets_max": 5,
+    "bullet_chars_max": 120
+  },
+  "title slide": { "body_chars": 160 },
+  "section header": { "body_chars": 160 },
+  "title and content": { "body_chars": 640 },
+  "two content": { "body_chars": 420 },
+  "comparison": { "body_chars": 420 },
+  "role:title": { "body_chars": 160 },
+  "role:section": { "body_chars": 160 },
+  "role:references": { "body_chars": 700 }
+}
